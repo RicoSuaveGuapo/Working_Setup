@@ -1,5 +1,8 @@
 .PHONY: help install install-all install-zsh install-zinit install-apps install-rectangle install-linearmouse install-alttab install-iterm2 install-tmux install-brew backup link-zshrc link-p10k setup-p10k-configs clean uninstall
 
+# Recipes use bash-only syntax ([[ ]]); the system /bin/sh (e.g. dash) doesn't support it.
+SHELL := /bin/bash
+
 # Default target
 .DEFAULT_GOAL := help
 
@@ -237,15 +240,35 @@ set-default-shell: install-zsh ## Set zsh as default shell
 status: ## Show installation status
 	@echo "=== Zsh Setup Status ==="
 	@echo ""
-	@echo "Homebrew: $$(if command -v brew >/dev/null 2>&1; then echo '✓ Yes ($$(brew --version | head -1))'; else echo '✗ No'; fi)"
-	@echo "Zsh installed: $$(if command -v zsh >/dev/null 2>&1; then echo '✓ Yes ($$(zsh --version))'; else echo '✗ No'; fi)"
+	@if command -v brew >/dev/null 2>&1; then \
+		echo "Homebrew: ✓ Yes ($$(brew --version | head -1))"; \
+	else \
+		echo "Homebrew: ✗ No"; \
+	fi
+	@if command -v zsh >/dev/null 2>&1; then \
+		echo "Zsh installed: ✓ Yes ($$(zsh --version))"; \
+	else \
+		echo "Zsh installed: ✗ No"; \
+	fi
 	@echo "Default shell: $$SHELL"
 	@echo ""
 	@echo "Zinit installed: $$(if [[ -f $(ZINIT_BIN) ]]; then echo '✓ Yes'; else echo '✗ No'; fi)"
 	@echo "Zinit location: $(ZINIT_DIR)"
 	@echo ""
-	@echo ".zshrc linked: $$(if [[ -L $(HOME_DIR)/.zshrc ]]; then echo '✓ Yes -> $$(readlink $(HOME_DIR)/.zshrc)'; elif [[ -f $(HOME_DIR)/.zshrc ]]; then echo '⚠ File exists but not symlinked'; else echo '✗ No'; fi)"
-	@echo ".p10k.zsh linked: $$(if [[ -L $(HOME_DIR)/.p10k.zsh ]]; then echo '✓ Yes -> $$(readlink $(HOME_DIR)/.p10k.zsh)'; elif [[ -f $(HOME_DIR)/.p10k.zsh ]]; then echo '⚠ File exists but not symlinked'; else echo '✗ No'; fi)"
+	@if [[ -L $(HOME_DIR)/.zshrc ]]; then \
+		echo ".zshrc linked: ✓ Yes -> $$(readlink $(HOME_DIR)/.zshrc)"; \
+	elif [[ -f $(HOME_DIR)/.zshrc ]]; then \
+		echo ".zshrc linked: ⚠ File exists but not symlinked"; \
+	else \
+		echo ".zshrc linked: ✗ No"; \
+	fi
+	@if [[ -L $(HOME_DIR)/.p10k.zsh ]]; then \
+		echo ".p10k.zsh linked: ✓ Yes -> $$(readlink $(HOME_DIR)/.p10k.zsh)"; \
+	elif [[ -f $(HOME_DIR)/.p10k.zsh ]]; then \
+		echo ".p10k.zsh linked: ⚠ File exists but not symlinked"; \
+	else \
+		echo ".p10k.zsh linked: ✗ No"; \
+	fi
 	@echo ""
 	@echo "p10k configs: $$(if [[ -d $(P10K_DIR) ]]; then echo '✓ Directory exists'; else echo '✗ Not setup'; fi)"
 	@if [[ -d $(P10K_DIR) ]]; then \
@@ -263,4 +286,8 @@ status: ## Show installation status
 	else \
 		echo "Applications check only available on macOS"; \
 	fi
-	@echo "tmux:         $$(if command -v tmux >/dev/null 2>&1; then echo '✓ Installed ($$(tmux -V))'; else echo '✗ Not installed'; fi)"
+	@if command -v tmux >/dev/null 2>&1; then \
+		echo "tmux:         ✓ Installed ($$(tmux -V))"; \
+	else \
+		echo "tmux:         ✗ Not installed"; \
+	fi

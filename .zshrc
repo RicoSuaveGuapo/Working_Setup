@@ -62,7 +62,6 @@ bindkey '^[[B' history-substring-search-down
 
 export AWS_PROFILE=default
 export TZ=Asia/Taipei
-export PATH=$PATH:/home/ricoli/anaconda3/bin
 export _TYPER_STANDARD_TRACEBACK=1
 export HF_READ_TOKEN=
 export GOOGLE_API_KEY=
@@ -90,22 +89,16 @@ alias la='ls -A'
 alias l='ls -CF'
 alias grep='grep --color=auto'
 
-# !! Contents within this block are managed by 'conda init' !!
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/Users/Rico/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f "/Users/Rico/miniconda3/etc/profile.d/conda.sh" ]; then
-        . "/Users/Rico/miniconda3/etc/profile.d/conda.sh"
-    else
-        export PATH="/Users/Rico/miniconda3/bin:$PATH"
+# >>> conda initialize (portable: checks common install locations) >>>
+for __conda_root in "$HOME/miniconda3" "$HOME/anaconda3" "$HOME/miniforge3" \
+    "/opt/homebrew/Caskroom/miniconda/base" "/opt/miniconda3" "/usr/local/miniconda3"; do
+    if [[ -f "$__conda_root/etc/profile.d/conda.sh" ]]; then
+        source "$__conda_root/etc/profile.d/conda.sh"
+        break
     fi
-fi
-unset __conda_setup
+done
+unset __conda_root
 # <<< conda initialize <<<
-# <<< conda init <<<
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 

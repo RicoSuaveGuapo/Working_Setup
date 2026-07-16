@@ -20,9 +20,10 @@ help: ## Show this help message
 	@echo "Available targets:"
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
-install: backup install-zinit link-zshrc link-p10k setup-p10k-configs ## Full installation: backup, install zinit, and link configs
+install: backup install-zsh install-zinit link-zshrc link-p10k setup-p10k-configs ## Full installation: backup, install zsh/zinit, and link configs
 	@echo "✓ Installation complete!"
 	@echo "Please restart your terminal or run: source ~/.zshrc"
+	@echo "Run 'make set-default-shell' if zsh isn't your login shell yet."
 
 install-all: install install-apps ## Complete installation including apps
 	@echo "✓ Full installation complete (shell + apps)!"

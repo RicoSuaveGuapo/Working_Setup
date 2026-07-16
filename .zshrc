@@ -133,6 +133,6 @@ zinit light-mode for \
 ### End of Zinit's installer chunk
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-source ${POWERLEVEL9K_CONFIG_FILE} || [[ ! -f ~/.p10k.zsh ]]
+[[ -f ${POWERLEVEL9K_CONFIG_FILE} ]] && source ${POWERLEVEL9K_CONFIG_FILE}
 
-. "$HOME/.local/bin/env"
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
